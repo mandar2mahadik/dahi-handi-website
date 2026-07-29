@@ -1,0 +1,83 @@
+/* Base Typography Setup */
+body {
+    font-family: 'Mukta', sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Baloo 2', sans-serif;
+}
+
+/* --- Theme Variables --- */
+:root[data-theme="light"] {
+    --bg-main: #ffffff;
+    --bg-secondary: #f8f9fa; /* Light grey for alternate sections */
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --border-color: #dee2e6;
+}
+
+:root[data-theme="dark"] {
+    --bg-main: #121212;
+    --bg-secondary: #1a1a1a; /* Darker grey for alternate sections */
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --card-bg: #242424;
+    --nav-bg: rgba(18, 18, 18, 0.95);
+    --border-color: #333333;
+}
+
+/* Apply Theme Variables universally */
+body { 
+    background-color: var(--bg-main); 
+    color: var(--text-main); 
+}
+
+/* Custom background for alternating sections */
+.custom-bg {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Cards and List Groups */
+.custom-card, .list-group-item.custom-card { 
+    background-color: var(--card-bg) !important; 
+    color: var(--text-main) !important; 
+    border-color: var(--border-color) !important; 
+}
+
+/* Navigation */
+.custom-nav { 
+    background-color: var(--nav-bg); 
+    backdrop-filter: blur(10px); 
+    transition: background-color 0.4s ease; 
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-link { 
+    color: var(--text-main) !important; 
+    font-weight: 500; 
+}
+
+/* Form Elements */
+.form-control, .form-control:focus { 
+    background-color: var(--bg-main); 
+    color: var(--text-main);
+    border-color: var(--border-color); 
+}
+
+/* --- Animations --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
